@@ -8,7 +8,7 @@ spring:
     password: root12345
 
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: localhost:9094
 
 management:
   endpoints:

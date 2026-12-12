@@ -3,12 +3,12 @@ server:
 
 spring:
   datasource:
-    url: jdbc:mysql://localhost:3306/airline_booking_db
+    url: ${BOOKING_DB_URL:jdbc:mysql://bookingdb:3306/airline_booking_db}
     username: root
     password: root12345
 
   kafka:
-    bootstrap-servers: kafka:9092
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
 
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
@@ -22,12 +22,6 @@ spring:
       properties:
         spring.json.trusted.packages: "com.vlr.*"
 
-management:
-  endpoints:
-    web:
-      exposure:
-        include: mappings
-
 eureka:
   client:
     register-with-eureka: true
@@ -35,7 +29,7 @@ eureka:
     jersey:
       enabled: false
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_URL:http://service-registry:8761/eureka/}
 
   instance:
     prefer-ip-address: true

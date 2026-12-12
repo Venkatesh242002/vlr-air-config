@@ -3,7 +3,7 @@ server:
 
 spring:
   datasource:
-    url: ${BOOKING_DB_URL:jdbc:mysql://bookingdb:3306/airline_booking_db}
+    url: ${BOOKING_DB_URL:jdbc:mysql://localhost:3306/airline_booking_db}
     username: root
     password: root12345
 

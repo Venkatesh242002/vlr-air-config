@@ -5,9 +5,8 @@ spring:
   mail:
     host: smtp.gmail.com
     port: 587
-    username: ${MAIL_USERNAME:venkatesh242002@gmail.com}
-    password:
-      ${MAIL_APP_PASSWORD:ryqo xldg ysks dpmc}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_APP_PASSWORD}
     properties:
       mail:
         smtp:
@@ -15,9 +14,7 @@ spring:
           starttls:
             enable: true
             required: true
-        debug: false
 
-  # --- Kafka Consumer ------------------------
   kafka:
     bootstrap-servers: localhost:9094
     consumer:
@@ -37,7 +34,6 @@ spring:
     encoding: UTF-8
     cache: false
 
-
 eureka:
   client:
     service-url:
@@ -48,9 +44,9 @@ eureka:
       enabled: false
   instance:
     prefer-ip-address: true
-    instance-id: ${spring:application:name}:${spring:application:instance_id:${random:value}}
+    instance-id: ${spring.application.name}:${random.uuid}
 
 notification:
   from-email: ${MAIL_FROM:venkatesh242002@gmail.com}
   from-name: "VLR air notification"
-  checking-url: "your frontend-url"
+  checking-url: ${NOTIFICATION_CHECKING_URL:}
